@@ -2,8 +2,9 @@
 
 **Adopted:** 2026-10-20 (Ricardo, on the large-org repo-organization research —
 `~/workspace/research_notes/large-org-repo-organization-20261020-1436/report.md`, §8/§9)
+**Amended:** 2026-12-01 — no project work in Expedia-Solutions (§6, §8); family topics (§6).
 **Owner:** Creytix platform (account `moshbenav-commits`)
-**Applies to:** every repo in the fleet — sites, backends, tools, docs, the incubator.
+**Applies to:** every repo in the fleet — sites, backends, tools, docs.
 **Canonical copy:** this file. Mirrored in the fleet `.github` repo
 (`moshbenav-commits/.github`) and at `~/workspace/REPO_STANDARD.md`.
 
@@ -11,8 +12,9 @@ The fleet model the standard serves (fleet rule, 2026-10-19/20):
 
 - **Every real site/product gets its own standalone, self-contained repo** — the
   standalone repo is the SSOT for that site.
-- **The Expedia-Solutions monorepo is the incubator** — projects without the
-  dimension/scope to be their own site live there until they graduate (§6, §8).
+- **Expedia-Solutions is a workspace, not an incubator** (owner decision, 2026-12-01):
+  it holds fleet scripts, docs and agent configuration only — **no project
+  work**. A new larger project starts in its own repo on day one (§6).
 - **Genuinely shared code is a Creytix tool** — owned once by Creytix, versioned,
   and shared *with* each repo; it is not copied per repo to drift (§7).
 
@@ -55,7 +57,7 @@ The fleet model the standard serves (fleet rule, 2026-10-19/20):
   (`~/workspace/PROJECT_INDEX.md`) — the account is a personal account, so
   org custom properties (`ownership-type`/`ownership-name`) are **not
   available**; the index + CODEOWNERS are the fallback until an org exists.
-- A repo or incubator project with no owner gets one warning cycle at the
+- A repo with no owner gets one warning cycle at the
   quarterly sweep, then is archived (§6). No owner = no repo.
 
 ## 3. Org-default community files — one `.github` repo
@@ -181,29 +183,31 @@ Classic branch protection on every repo's default branch:
   that includes it) is the recorded fix; when it lands, scanning + push
   protection go on fleet-wide in one pass.
 
-## 6. Lifecycle — incubator, graduation, archive
+## 6. Lifecycle — new projects, review, archive
 
-- **Incubator projects carry an owner and a review date.** Every project in
-  Expedia-Solutions is listed in the monorepo's `INCUBATOR.md` index with:
-  project path, owner, status, and a **review date**. Unknown review dates
-  default to **adoption date + 90 days** and are marked `defaulted`.
-- Incubator project header format (in `INCUBATOR.md`, one row per project):
-
-  ```
-  | Project | Path | Owner | Status | Review date | Notes |
-  |---|---|---|---|---|---|
-  | <name> | <dir>/ | @moshbenav-commits | experiment / active / hibernating | YYYY-MM-DD (defaulted?) | one line |
-  ```
-
-- **Quarterly sweep** (aligned to the review dates): every incubator project
-  and every repo is graduated, renewed with a new review date, or archived.
+- **No project work in Expedia-Solutions** (owner decision, 2026-12-01; replaces the
+  2026-10-20 incubator rule). When a new larger project starts — a site, app,
+  backend, tool or anything that will get more than a handful of files — it
+  gets its own repo before the first commit:
+  1. Create it from `moshbenav-commits/site-template` (sites) or with §1–§5
+     applied directly (everything else). Private unless it must be public.
+  2. Tag it with exactly one **family topic**: `expedia-fleet`,
+     `creytix-platform`, `align-network`, `client-and-venture-sites`,
+     `maccare-recovery` or `personal-ops`. Add a real one-line description.
+  3. Add it to the fleet repo registry (`docs/fleet/FLEET_REPO_REGISTRY.json`
+     in Expedia-Solutions) the same day.
+- **Small throwaway experiments** (a scratch script, a one-day spike) still do
+  not go in Expedia-Solutions: keep them local, or put them in a repo of their
+  own if they are worth keeping. Retired experiments go to an archive repo
+  (e.g. `incubator-archive`, `align-experiments-archive`), which is archived.
+- **Quarterly sweep:** every repo is renewed or archived. A repo with no owner
+  and no activity for a quarter is archived after one warning cycle — fail
+  toward archiving, because it is reversible (GitHub's Evergreen/ownership
+  cleanups are the model).
 - **Archive, never delete.** Archiving is reversible and non-destructive
   (read-only, Actions stop); deletion is not a lifecycle tool in this fleet.
   Delete candidates (empty repos, README-only shells) are listed for Ricardo
   and removed only on his explicit call.
-- A repo/project with no owner and no activity past its review date is
-  archived after one warning cycle — fail toward archiving, because it is
-  reversible (GitHub's Evergreen/ownership cleanups are the model).
 
 ## 7. Shared code — Creytix tools (paved road)
 
@@ -216,7 +220,7 @@ Classic branch protection on every repo's default branch:
   workflow, consumers pin a version range + lockfile, updates arrive as
   automated PRs (Dependabot/Renovate) when that layer lands.
 - **Current state (honest):** the fleet's shared packages live as SSOT in the
-  monorepo `packages/` (~88 packages) and reach site repos as *vendored
+  monorepo `packages/` (~112 packages; moving out per §8) and reach site repos as *vendored
   copies* — the interim mechanism, with known drift (see §4). The standard's
   direction is versioned consumption; each vendored copy names its SSOT and
   version so drift stays measurable until then.
@@ -224,34 +228,22 @@ Classic branch protection on every repo's default branch:
   shared tool instead of upgrading is treated as a platform bug report first —
   fix the road before blaming the driver (Netflix/Spotify model).
 
-## 8. Graduation checklist — incubator → own repo
+## 8. Moving existing work out of Expedia-Solutions
 
-A project graduates out of Expedia-Solutions when it meets the owner test
-plus **any two** of the trigger tests (synthesis from the research; no large
-org publishes this list — this fleet does):
+`INCUBATOR.md` is retired (2026-12-01). Any project, tool or package still
+inside Expedia-Solutions is moved out to its own repo (or to the shared repo
+that owns it, e.g. `creytix-tools`):
 
-**Owner test (required):**
-- [ ] A named owner (§2) accepts running it as a standalone repo.
-
-**Trigger tests (any two):**
-- [ ] **Independent deploy** — it ships on its own cadence or to its own
-      production URL/domain, separate from the monorepo's other projects.
-- [ ] **Real users** — someone other than the builder depends on it being up.
-- [ ] **Distinct cadence or access needs** — its release rhythm, permissions,
-      or sensitivity no longer matches its incubator neighbours.
-- [ ] **Needed as a dependency** — another project consumes it (at which point
-      it needs the stable, versioned interface of §7 anyway).
-- [ ] **Degrading the incubator** — its size/build/test weight slows the
-      monorepo for everyone else.
-- [ ] **No longer an experiment** — it survived its review date with a renewal
-      decision of "this is a product now."
-
-**How a graduation runs:** create the repo from §4's template (or §1–§5
-applied directly), move code with history where practical (`git filter-repo`
-extraction; a clean import + a pointer back to the monorepo is acceptable when
-history is worthless), leave a redirect note in `INCUBATOR.md`, and update the
-fleet index the same day. Graduation is a move, not a copy — afterwards the
-standalone repo is the SSOT and the incubator copy is removed or archived.
+- Move code with history where practical (`git subtree split` /
+  `git filter-repo`); a clean import with a pointer back to the source commit
+  is acceptable when history is worthless.
+- **Reconcile before removing:** if the monorepo copy changed after an
+  earlier extraction, copy those changes into the standalone repo first.
+- **Cut over open work:** merge or close open PRs that touch the folder before
+  it moves — PRs cannot follow a folder to another repo.
+- Update the fleet registry the same day. A move is not a copy — afterwards
+  the standalone repo is the SSOT and the monorepo folder is deleted (one
+  line in the monorepo README's "moved" table, no `MOVED.md` stub folders).
 
 ---
 
