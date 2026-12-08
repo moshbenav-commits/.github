@@ -12,7 +12,7 @@ The fleet model the standard serves (fleet rule, 2026-10-19/20):
 
 - **Every real site/product gets its own standalone, self-contained repo** — the
   standalone repo is the SSOT for that site.
-- **Expedia-Solutions is a workspace, not an incubator** (Ricardo, 2026-12-01):
+- **Expedia-Solutions is a workspace, not an incubator** (owner decision, 2026-12-01):
   it holds fleet scripts, docs and agent configuration only — **no project
   work**. A new larger project starts in its own repo on day one (§6).
 - **Genuinely shared code is a Creytix tool** — owned once by Creytix, versioned,
@@ -185,7 +185,7 @@ Classic branch protection on every repo's default branch:
 
 ## 6. Lifecycle — new projects, review, archive
 
-- **No project work in Expedia-Solutions** (Ricardo, 2026-12-01; replaces the
+- **No project work in Expedia-Solutions** (owner decision, 2026-12-01; replaces the
   2026-10-20 incubator rule). When a new larger project starts — a site, app,
   backend, tool or anything that will get more than a handful of files — it
   gets its own repo before the first commit:
